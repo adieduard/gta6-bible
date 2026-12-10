@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTA 6 — Complete Chronological Master Bible (100%, Trophies, Secrets, Cars &amp; Weapons)</title>
+  <style>
+    :root { --bg: #0b0917; --card: #151229; --panel: #1e183b; --pink: #ff2a85; --cyan: #00f0ff; --gold: #ffd166; --green: #06d6a0; --purple: #c77dff; --orange: #ff9f1c; --text: #f3f4f6; --muted: #a1a1aa; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px 72px; line-height: 1.55; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    header { background: linear-gradient(135deg, rgba(255,42,133,.22), rgba(0,240,255,.15)); border: 1px solid rgba(255,42,133,.45); border-radius: 14px; padding: 24px; margin-bottom: 18px; }
+    h1 { font-size: 1.85rem; background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: .92rem; }
+    .bar-box { background: var(--card); border: 1px solid rgba(0,240,255,.3); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; position: sticky; top: 10px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+    .bar-track { height: 10px; background: #070510; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan)); transition: width .2s; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .stage-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    input[type="text"], select, button { background: var(--panel); color: var(--text); border: 1px solid rgba(0,240,255,.35); padding: 8px 11px; border-radius: 8px; font-size: .86rem; }
+    input[type="text"] { flex: 1; min-width: 220px; }
+    button { cursor: pointer; font-weight: 600; color: var(--cyan); }
+    button:hover { background: rgba(0,240,255,.15); }
+    .stage-nav button { font-size: .78rem; padding: 6px 10px; border-color: rgba(255,42,133,.45); color: var(--gold); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; font-size: .88rem; }
+    th { background: #261d4a; color: #fff; text-align: left; padding: 11px 12px; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
+    td { padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    tr:nth-child(even) { background: rgba(255,255,255,.02); }
+    tr.stage-row td { background: #211942; color: var(--gold); font-weight: 700; font-size: .96rem; border-top: 2px solid var(--pink); }
+    tr.done td { opacity: .42; text-decoration: line-through; }
+    input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--pink); cursor: pointer; margin-top: 2px; }
+    .tag { display: inline-block; font-size: .68rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; text-transform: uppercase; margin: 0 4px 2px 0; border: 1px solid currentColor; }
+    .t-story { color: var(--cyan); } .t-miss { color: var(--gold); } .t-stat { color: var(--purple); } .t-trophy { color: var(--pink); } .t-100 { color: var(--green); } .t-loot { color: var(--orange); }
+    a { color: var(--cyan); text-decoration: none; border-bottom: 1px dotted var(--cyan); }
+    a:hover { color: var(--gold); border-color: var(--gold); }
+    .step-num { font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .loc { font-weight: 600; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GTA 6 — Complete Chronological Master Bible - SPOILER ALERT!!!</h1>
+    <p class="sub">100% Completion • All 55 Trophies • Missables • 8 Permanent Stat Boosts • Serial Killers &amp; Mysteries • Unique Weapons • Free Cars • Strangers &amp; Landmarks<br><strong>Golden Rules:</strong> Never enable cheats on main save • Rotate 15 manual save slots • Scan vehicles with <strong>WAiNK</strong> (200/277) &amp; study wildlife with <strong>Binoculars</strong> (100/255) everywhere.</p>
+  </header>
+  <div class="bar-box">
+    <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:700"><span>Master Bible Progress</span><span id="pText">0 / 0 (0%)</span></div>
+    <div class="bar-track"><div class="bar-fill" id="pFill"></div></div>
+  </div>
+  <div class="controls">
+    <input type="text" id="q" placeholder="Search step, mission, weapon, car, mystery, trophy, or place..." oninput="filterRows()" />
+    <select id="typeFilter" onchange="filterRows()">
+      <option value="all">Show All Steps</option>
+      <option value="miss">Missables Only</option>
+      <option value="stat">Permanent Stat Boosts</option>
+      <option value="secret">Serial Killers &amp; Mysteries</option>
+      <option value="loot">Unique Weapons, Cars &amp; Places</option>
+      <option value="trophy">Trophy Steps</option>
+      <option value="100">100% Checklist Steps</option>
+    </select>
+    <button onclick="nextStep()">Jump to Next Step</button>
+    <button onclick="saveToDisk()" style="color:var(--green);border-color:var(--green)">Save (.json)</button>
+    <button onclick="document.getElementById('loadFile').click()" style="color:var(--gold);border-color:var(--gold)">Load</button>
+    <input type="file" id="loadFile" accept=".json" style="display:none" onchange="loadFromDisk(event)" />
+    <button onclick="resetAll()" style="color:#ff85b8;border-color:var(--pink)">Reset</button>
+  </div>
+  <div class="stage-nav">
+    <button onclick="jumpStage(0)">Stage 1: Ch. 1 (Key Lento)</button>
+    <button onclick="jumpStage(1)">Stage 2: Ch. 2 (Port Gellhorn)</button>
+    <button onclick="jumpStage(2)">Stage 3: Ch. 3 (Vice City)</button>
+    <button onclick="jumpStage(3)">Stage 4: Ch. 4 (Heists)</button>
+    <button onclick="jumpStage(4)">Stage 5: Ch. 5 (Finale)</button>
+    <button onclick="jumpStage(5)">Stage 6: Post-Game North</button>
+    <button onclick="jumpStage(6)">Stage 7: Post-Game Mop-Up</button>
+  </div>
+  <table>
+    <thead><tr><th>Done</th><th>Step</th><th>Best Timing</th><th>Region &amp; Map</th><th>Step-by-Step Action, Walkthrough Details &amp; Rewards</th></tr></thead>
+    <tbody>
+      <tr class="stage-row"><td colspan="5">STAGE 1: Prologue &amp; Chapter 1 — "Just Like Paradise" (Key Lento &amp; Vice Keys)</td></tr>
+      <tr data-tags="story trophy"><td><input type="checkbox" data-id="b01"></td><td class="step-num">Step 01</td><td>Game Start</td><td class="loc">Prologue &rarr; Key Lento<br><a href="https://ign.com" target="_blank">IGN Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-trophy">Trophy</span> Complete the <strong>Prologue</strong> and opening missions (<em>Just Life</em>, <em>Gone Fishing</em>). Covering for Donnie in <em>Gone Fishing</em> has zero negative impact on trophies or Brian's standing. Unlocks <em>Just Life</em> trophy.</td></tr>
+      <tr data-tags="miss secret"><td><input type="checkbox" data-id="b02"></td><td class="step-num">Step 02</td><td>Early Ch. 1</td><td class="loc">Jason's House &amp; Dock (Key Lento)<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-miss">Missable</span><span class="tag t-secret">Secret</span> Inspect all <strong>5 missable books &amp; magazines</strong> inside Jason's house before Ch. 1 ends (<em>Ashes of Glory</em>, <em>Lethal by Design</em>, <em>Body Copy</em>, <em>Orca</em>, and the <strong>Fishing Magazine</strong> downstairs), plus read Tom Everett's 2008 <strong>Liberty City Memoir</strong> and inspect <strong>Michael's Stolen GTA 5 Boat</strong> moored outside.</td></tr>
+      <tr data-tags="stat"><td><input type="checkbox" data-id="b03"></td><td class="step-num">Step 03</td><td>Early Ch. 1 (Both Chars)</td><td class="loc">Corsair Key<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-stat">Stat Boost</span> Complete <strong>The Final Flush</strong> Easter egg for a <strong>Permanent Stamina Increase</strong> (do it on Jason now, then repeat on Lucia once she unlocks): scan the <strong>#noofflushers</strong> QR poster in the Corsair Key men's restroom with <strong>WAiNK</strong>, reply <strong>truth</strong>, meet Dr. Merl at Frank's Waffles, and infiltrate the right-side water treatment panel.</td></tr>
+      <tr data-tags="story miss loot"><td><input type="checkbox" data-id="b04"></td><td class="step-num">Step 04</td><td>Mission: <em>Feng Shui</em></td><td class="loc">Key Lento Shop &amp; Dock<br><a href="https://ign.com" target="_blank">Ch. 1 Missables</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-trophy">Trophy</span> Talk to the shop clerk during <em>Feng Shui</em> to buy the <strong>Tomas Necklace ($475)</strong> for Lucia (only window to get it). Right after <em>Feng Shui</em>, complete Cal's purple fishing encounter west of Key Lento for <strong>Baited My Tackle</strong>.</td></tr>
+      <tr data-tags="story miss loot"><td><input type="checkbox" data-id="b05"></td><td class="step-num">Step 05</td><td>Ch. 1 Missions</td><td class="loc">Key Lento &amp; Grassrivers Edge<br><a href="https://ign.com" target="_blank">Ch. 1 Missables</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-loot">Unique Weapon</span> Grab mission-locked loot: <strong>Macizo Cigars</strong> &amp; <em>Get Shirley's Rum</em> in <em>Pipework</em>; loot <strong>Donnie's H&amp;L .38 Revolver</strong> (car trunk) &amp; <strong>Aviator Sunglasses</strong> (trailer) in <em>Don Gone</em>; stay undetected in <em>Home Sweet Home</em> for <strong>Andy's Jacket</strong>; complete <em>Ring the Bell!</em> &amp; <em>Find the Lost Drugs</em> in <em>Swamped</em>.</td></tr>
+      <tr data-tags="miss trophy"><td><input type="checkbox" data-id="b06"></td><td class="step-num">Step 06</td><td>Lucia Arrives (Ch. 1)</td><td class="loc">Jason's House Porch<br><a href="https://powerpyx.com" target="_blank">Trophy Guide</a></td><td><span class="tag t-miss">Missable</span><span class="tag t-trophy">Trophy</span> Use the <strong>back porch meditation prompt</strong> as Lucia at Jason's Key Lento home immediately when she arrives. Required for the <strong>Positive Mental Attitude</strong> trophy.</td></tr>
+      <tr data-tags="loot 100"><td><input type="checkbox" data-id="b07"></td><td class="step-num">Step 07</td><td>Before Ch. 1 Finale</td><td class="loc">Vice Keys &amp; Key Lento<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-loot">Cars, Loot &amp; Places</span><span class="tag t-100">100%</span> Raid the <strong>Sunrise RV Park Safe</strong> &amp; <strong>Bravado Gauntlet Hellfire Safe</strong> for early cash; scan boats/cars with <strong>WAiNK</strong>; grab nearby <strong>Underwater Treasures</strong>, <strong>Cocaine Flamingos</strong> &amp; <strong>Basketball Hoops</strong>; visit <strong>Seven Mile Bridge</strong>, <strong>Key Lento Lighthouse</strong>, and <strong>Coral Reef Lookouts</strong>.</td></tr>
+      <tr data-tags="story miss trophy"><td><input type="checkbox" data-id="b08"></td><td class="step-num">Step 08</td><td>Before <em>Tourist Trap</em></td><td class="loc">Key Lento ATM / Safehouse<br><a href="https://ign.com" target="_blank">Ch. 1 Cutoff</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-trophy">Trophy</span> <strong>POINT OF NO RETURN:</strong> Deposit up to <strong>$5,000 into Family Savings</strong> before starting <em>Tourist Trap</em> (pocket cash wipes when fleeing Key Lento). Confirm Steps 02–06 are done, then finish Chapter 1 for the <strong>Paradise Lost</strong> trophy.</td></tr>
+
+      <tr class="stage-row"><td colspan="5">STAGE 2: Chapter 2 — "Paradise Lost" (Port Gellhorn &amp; Grassrivers)</td></tr>
+      <tr data-tags="miss"><td><input type="checkbox" data-id="b09"></td><td class="step-num">Step 09</td><td>Start of Ch. 2</td><td class="loc">Starlet Motel (Port Gellhorn)<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-miss">Missable</span> Immediately collect the <strong>2 missable Bret Collectible Cards</strong> inside the Starlet Motel before leaving Port Gellhorn: <strong>Victor Maravia</strong> (cafeteria refrigerator) and <strong>Bryson Powers</strong> (motel laundry room).</td></tr>
+      <tr data-tags="story miss"><td><input type="checkbox" data-id="b10"></td><td class="step-num">Step 10</td><td>Ch. 2 Free Roam</td><td class="loc">Starlet Motel Front Desk<br><a href="https://ign.com" target="_blank">Ch. 2 Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span> Pay back Linda's <strong>~$900 rent</strong> at the Starlet Motel as soon as you earn cash to recover Lucia's pawned <strong>Tomas Necklace</strong> before Chapter 2 ends.</td></tr>
+      <tr data-tags="secret"><td><input type="checkbox" data-id="b11"></td><td class="step-num">Step 11</td><td>Early Ch. 2 (Best Time)</td><td class="loc">Starlet Motel &rarr; Gellhorn Warehouse<br><a href="https://gtabase.com" target="_blank">Serial Killer Map</a></td><td><span class="tag t-secret">Serial Killer #1</span> Complete <strong>Missing Persons (Alvan West)</strong>: inspect Starlet Motel posters as Lucia, crawl into the dome warehouse across from Mo's shop, report 3 bodies via the tip line (trailer park, pink DeVanity trunk at junkyard, submerged car at Borrachero Sound), <strong>wait 2–3 in-game days</strong> for the secret 4th victim, then bring your partner to defeat Alvan West and loot his unique glasses.</td></tr>
+      <tr data-tags="loot"><td><input type="checkbox" data-id="b12"></td><td class="step-num">Step 12</td><td>Early Ch. 2 (Free Car)</td><td class="loc">Port Gellhorn (3 Wrecks)<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-loot">Free Car</span> Scan all <strong>3 wrecked '67 Sirius Transgressors</strong> around Port Gellhorn using your <strong>WAiNK app</strong> to unlock and claim the restored classic muscle car for free.</td></tr>
+
+      <tr data-tags="story miss"><td><input type="checkbox" data-id="b13"></td><td class="step-num">Step 13</td><td>Mission: <em>Girl's Trip</em></td><td class="loc">Port Gellhorn Club<br><a href="https://ign.com" target="_blank">Ch. 2 Missables</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span> Immediately after completing <em>Girl's Trip</em>, accept Vicki's prompt to <strong>dance with her</strong> before leaving the club area.</td></tr>
+      <tr data-tags="stat"><td><input type="checkbox" data-id="b14"></td><td class="step-num">Step 14</td><td>Ch. 2 Free Roam</td><td class="loc">Deep Grassrivers Swamp<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-stat">Stat Boost</span> Complete the <strong>Leonida Swamp Moonshine</strong> shack Easter egg in the Grassrivers on both Jason and Lucia for a <strong>Permanent Max Health / Regeneration Buff</strong>.</td></tr>
+      <tr data-tags="stat loot"><td><input type="checkbox" data-id="b15"></td><td class="step-num">Step 15</td><td>Ch. 2 Night (00:00–03:00)</td><td class="loc">North Port Gellhorn<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-stat">Stat Boost</span><span class="tag t-loot">Unique Weapon</span> Between <strong>00:00 and 03:00</strong> in North Port Gellhorn, trigger the <strong>Ghost Train</strong> at the abandoned railway tunnel (<strong>Permanent Stealth Buff</strong>) and enter the un-marked <strong>Hellhole House</strong> garage encounter to defeat Satan and loot the unique <strong>Hellspawn Comshot 12</strong> shotgun.</td></tr>
+      <tr data-tags="secret trophy"><td><input type="checkbox" data-id="b16"></td><td class="step-num">Step 16</td><td>Ch. 2 Night (01:00–03:00)</td><td class="loc">Port Gellhorn Coast<br><a href="https://gtabase.com" target="_blank">Mystery Map</a></td><td><span class="tag t-secret">Secret Story</span><span class="tag t-trophy">Trophy</span> Trigger the <strong>Port Gellhorn UFO Abduction &amp; Alien Rescue</strong> (keypad code <strong>2314</strong>) for a permanent stat boost and <em>The Truth Is Out There</em> trophy, plus spot the offshore <strong>Ghost Ship</strong> at night.</td></tr>
+      <tr data-tags="loot 100"><td><input type="checkbox" data-id="b17"></td><td class="step-num">Step 17</td><td>Ch. 2 Exploration</td><td class="loc">Port Gellhorn &amp; Grassrivers<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-loot">Strangers &amp; Places</span><span class="tag t-100">100%</span> Complete local random encounters (rescue <strong>Guy in Dumpster</strong> &amp; <strong>Guy Stranded in Water</strong>), clear local <strong>Off-Road/Swamp Races</strong> &amp; <strong>Gang Operations</strong>, study swamp wildlife with <strong>Binoculars</strong>, and visit <strong>Gellhorn Docks</strong>, <strong>Gator Airboat Tours</strong> &amp; <strong>Abandoned Sugar Mill</strong>.</td></tr>
+      <tr data-tags="story miss trophy"><td><input type="checkbox" data-id="b18"></td><td class="step-num">Step 18</td><td>Ch. 2 Cutoff: <em>Checking Out</em></td><td class="loc">Port Gellhorn &rarr; Vice City<br><a href="https://ign.com" target="_blank">Ch. 2 Finale</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-trophy">Trophy</span> <strong>POINT OF NO RETURN:</strong> Confirm both Starlet Motel cards are collected and Linda's rent is paid, then beat <em>Checking Out</em> to finish Chapter 2 and unlock the <strong>Drug Money</strong> trophy.</td></tr>
+
+      <tr class="stage-row"><td colspan="5">STAGE 3: Chapter 3 — "TADM, Welcome to Vice City" (Vice City Arrival, Kit Cars &amp; Urban Legends)</td></tr>
+      <tr data-tags="story miss"><td><input type="checkbox" data-id="b19"></td><td class="step-num">Step 19</td><td>Early Ch. 3</td><td class="loc">Vice City Streets<br><a href="https://ign.com" target="_blank">Ch. 3 Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span> Complete the missable Chapter 3 side missions as soon as they appear: <em>Race Against Yago</em>, <em>This is a Free Call From...</em>, and the <strong>Free Car Code Puzzle</strong>.</td></tr>
+      <tr data-tags="loot"><td><input type="checkbox" data-id="b20"></td><td class="step-num">Step 20</td><td>Ch. 3 Free Roam (Best Time)</td><td class="loc">Wyman's Garage &amp; Piccia Hotel<br><a href="https://gtabase.com" target="_blank">Cars Map</a></td><td><span class="tag t-loot">Free Cars</span> Complete <strong>Wyman's Classic Car Collection</strong> strand (deliver the <strong>Vapid Riata</strong> &amp; <strong>Reynolds Kit Car</strong> to unlock custom builds) and solve the <strong>Piccia Dragon Gate Furia</strong> hotel spawn for a free Grotti Furia supercar.</td></tr>
+      <tr data-tags="secret"><td><input type="checkbox" data-id="b21"></td><td class="step-num">Step 21</td><td>Ch. 3 Free Roam (Best Time)</td><td class="loc">Lake Bonner Estates &amp; Suburbs<br><a href="https://gtabase.com" target="_blank">Mystery Map</a></td><td><span class="tag t-secret">Serial Killers #2 &amp; #3</span> Solve two suburban murder mysteries: <strong>HOA Killer Karen</strong> in Lake Bonner (investigate all 4 HOA rule-breaker crime scenes, unlock Karen's house, and survive her ambush) plus the <strong>Moving Couch Random Encounter</strong> (help load a couch into a woman's truck to trigger a serial killer trap).</td></tr>
+      <tr data-tags="secret loot"><td><input type="checkbox" data-id="b22"></td><td class="step-num">Step 22</td><td>Ch. 3 (12:00–13:00 &amp; Night)</td><td class="loc">Vice City Strip, Washington Is. &amp; Sewers<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-secret">Secret Story</span><span class="tag t-loot">Unique Weapon</span> Visit the Vice City Strip hotel between <strong>12:00 and 13:00</strong> to witness the <strong>Scarface Chainsaw Scene</strong> and loot the unique <strong>Little Friend SMG</strong>; climb the roof of <strong>Trinity Apartments</strong> on Washington Island for <strong>Dexter Morgan's Kill Kit</strong> &amp; <em>Slice of Life</em> boat; visit the Vice City sewer at night for the <strong>TMNT (4 turtles + rat + pizza)</strong> Easter egg.</td></tr>
+
+      <tr data-tags="story miss loot"><td><input type="checkbox" data-id="b23"></td><td class="step-num">Step 23</td><td>Mission: <em>The Missing Link</em> &amp; Encounter</td><td class="loc">Breakwater Yard &amp; Vice City<br><a href="https://ign.com" target="_blank">Weapons Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-loot">Unique Weapons</span> Loot <strong>Monty's 1922 Pistol</strong> during <em>The Missing Link</em> at Breakwater Yard, and complete the <strong>Couch Potato</strong> random encounter to unlock the unique <strong>Mustang .357 Revolver</strong>.</td></tr>
+      <tr data-tags="trophy 100"><td><input type="checkbox" data-id="b24"></td><td class="step-num">Step 24</td><td>Ch. 3 Phone Call &amp; Murals</td><td class="loc">Vice City Alleyways<br><a href="https://powerpyx.com" target="_blank">Trophy Guide</a></td><td><span class="tag t-trophy">Trophy</span><span class="tag t-100">100%</span> Answer Andy's incoming phone call to Lucia and complete his full questline for the secret <strong>Road to Rehabilitation</strong> trophy, plus locate and clear all <strong>5 1010 Street Murals</strong> (5/5) to unlock the custom <strong>1010 Grotti Cheetah</strong>.</td></tr>
+      <tr data-tags="loot trophy 100"><td><input type="checkbox" data-id="b25"></td><td class="step-num">Step 25</td><td>Ch. 3 City Sweep</td><td class="loc">Ocean Beach, Starfish Is. &amp; Showrooms<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-loot">Cars &amp; Places</span><span class="tag t-trophy">Trophy</span> Register <strong>10 vehicles to Scooter Bros</strong> (<em>On the Spot</em> trophy), crash a sports car through a dealership showroom window, spend <strong>$100,000</strong> across clothes/barber/weapons (<em>Treat Yo Self</em>), and visit <strong>Ocean Beach Drive</strong>, <strong>Rockridge Parlor Apartments</strong>, <strong>Vice City Boardwalk</strong> &amp; <strong>Starfish Island</strong>.</td></tr>
+      <tr data-tags="story miss trophy"><td><input type="checkbox" data-id="b26"></td><td class="step-num">Step 26</td><td>Ch. 3 Cutoff: <em>The Cartel Heist</em></td><td class="loc">Vice City &rarr; Chapter 4<br><a href="https://ign.com" target="_blank">Ch. 3 Finale</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-trophy">Trophy</span> <strong>POINT OF NO RETURN:</strong> Confirm <em>Race Against Yago</em>, Monty's 1922 Pistol, and the 5 <em>1010 Murals</em> are done, then beat <em>The Cartel Heist</em> to finish Chapter 3 and unlock the <strong>Vice City Baby</strong> &amp; <strong>The Cartel Heist</strong> trophies.</td></tr>
+
+      <tr class="stage-row"><td colspan="5">STAGE 4: Chapter 4 — "Vice City, Baby" (Ocean Beach, Heists, Vaults &amp; Vice City Legends)</td></tr>
+      <tr data-tags="story miss loot"><td><input type="checkbox" data-id="b27"></td><td class="step-num">Step 27</td><td>Early Ch. 4</td><td class="loc">Vice City &amp; Ocean Beach<br><a href="https://ign.com" target="_blank">Ch. 4 Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-loot">Free Car</span> Complete the missable side mission <em>Bad Driver!</em> during Chapter 4 to claim <strong>Felipe's Impaler</strong> before advancing to the chapter finale, plus complete the Club VYB VIP mission <em>Headliners</em> (admit VIPs &amp; survive DWNPLY).</td></tr>
+      <tr data-tags="story miss 100"><td><input type="checkbox" data-id="b28"></td><td class="step-num">Step 28</td><td>Mission: <em>That's Where The Money Is...</em></td><td class="loc">Vice City Financial District<br><a href="https://ign.com" target="_blank">Vaults Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-100">100%</span> Complete <em>That's Where The Money Is...</em> during Chapter 4 to unlock the ability to crack open all <strong>8 Large Bank Vaults</strong> (8/8) required for 100% completion.</td></tr>
+      <tr data-tags="stat"><td><input type="checkbox" data-id="b29"></td><td class="step-num">Step 29</td><td>Ch. 4 Free Roam</td><td class="loc">Vice Beach &amp; Vice Port<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-stat">Stat Boost</span> Complete two nearby permanent stat upgrades on both Jason and Lucia: the <strong>Secret Gym / Muscle Boost</strong> at Vice Beach / Muscle Beach (Strength &amp; Melee Damage) and the <strong>Street Legend Time Trial</strong> at Vice Port dockyards at midnight (Driving &amp; Vehicle Handling).</td></tr>
+      <tr data-tags="secret loot"><td><input type="checkbox" data-id="b30"></td><td class="step-num">Step 30</td><td>Ch. 4 Free Roam (Best Time)</td><td class="loc">Starfish Island &amp; Vespucci Is.<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-secret">Secret Story</span><span class="tag t-loot">Cars &amp; Loot</span> Destroy all <strong>12 Electrical Substations</strong> and enter the Vercetti Mansion basement portal to meet <strong>Tommy Vercetti</strong> (unlocks his Hawaiian shirt &amp; Mansion Suite); scan the <strong>#thevault</strong> QR code with WAiNK for the secret <strong>The Vault Radio Station</strong>; inspect <strong>Paul Walker's green Eclipse</strong> on Vespucci Island; track down the <strong>Conspiracy Van</strong>.</td></tr>
+      <tr data-tags="100 loot"><td><input type="checkbox" data-id="b31"></td><td class="step-num">Step 31</td><td>Ch. 4 Coast &amp; Landmarks</td><td class="loc">Vice Beach &amp; Downtown<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-100">100%</span><span class="tag t-loot">Places</span> Inspect all <strong>10 Vice Beach Utility Markings</strong> (10/10) along the sea wall, plus visit <strong>Little Havana Plaza</strong>, <strong>Vice City Port Terminals</strong>, <strong>Escobar International Airport</strong>, and <strong>Vice City Downtown Skyscrapers</strong>.</td></tr>
+      <tr data-tags="story miss loot trophy"><td><input type="checkbox" data-id="b32"></td><td class="step-num">Step 32</td><td>Hangar Prep &amp; <em>VCIA Takedown</em></td><td class="loc">Pete's Hangar &rarr; La Perla<br><a href="https://ign.com" target="_blank">Ch. 4 Finale</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-loot">Unique Weapons</span> <strong>POINT OF NO RETURN:</strong> Grab <strong>Pete's KZ-59</strong> on the table next to safe code <strong>3718</strong> in Pete's hangar office, confirm <em>Bad Driver!</em> &amp; <em>That's Where The Money Is...</em> are done, then start <em>VCIA Takedown</em>. <strong>CRITICAL LOOT:</strong> Pick up <strong>Francisco's LMG 6</strong> behind the crashed truck in La Perla before finishing! Unlocks <em>Break the Bank</em> &amp; <em>Snowstorm</em> trophies.</td></tr>
+
+      <tr class="stage-row"><td colspan="5">STAGE 5: Chapter 5 — "Top of the World, Ma" (Story Finale, Character Arcs &amp; Occult Mysteries)</td></tr>
+      <tr data-tags="trophy"><td><input type="checkbox" data-id="b33"></td><td class="step-num">Step 33</td><td>Early Ch. 5</td><td class="loc">Vice City &amp; Leonida<br><a href="https://powerpyx.com" target="_blank">Trophy Guide</a></td><td><span class="tag t-trophy">Trophy</span> Finish the remaining character questlines for <strong>Kenton, Billy, Randy, and Tyrone</strong> as their final missions unlock in Chapter 5 to pop all <strong>4 Secret Character Arc Bronze Trophies</strong>.</td></tr>
+      <tr data-tags="secret"><td><input type="checkbox" data-id="b34"></td><td class="step-num">Step 34</td><td>Ch. 5 (Lucia — Night)</td><td class="loc">Capri Manor &amp; East Coast Lighthouse<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-secret">Secret Story</span> Switch to <strong>Lucia</strong> at night to trigger two hidden occult/radio mysteries: complete the <strong>Capri Satanic Demon Ritual</strong> side mystery (Lucia-exclusive encounter) and solve the <strong>Burning Lighthouse Radio Riddle</strong> along the eastern coast.</td></tr>
+      <tr data-tags="story miss trophy 100"><td><input type="checkbox" data-id="b35"></td><td class="step-num">Step 35</td><td>Finale: <em>Protective Custody</em></td><td class="loc">Final Mission &rarr; Post-Credits<br><a href="https://ign.com" target="_blank">100% Tracker</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-trophy">Trophy</span><span class="tag t-100">100%</span> Make a manual backup save, then beat <em>Protective Custody</em> (91/91 Main Missions) to unlock the <strong>You Gotta Know When to Get Off</strong> Gold trophy, the in-game <strong>100% Completion Tracker</strong>, 61 cheats (do NOT activate on main save), and unrestricted post-game free roam.</td></tr>
+
+      <tr class="stage-row"><td colspan="5">STAGE 6: Post-Game Route — Northern Leonida, Mount Kalaga &amp; Ambrosia (Stat Buffs, Mysteries &amp; Bunker Weapons)</td></tr>
+      <tr data-tags="stat loot"><td><input type="checkbox" data-id="b36"></td><td class="step-num">Step 36</td><td>Post-Game (Sunrise)</td><td class="loc">Mount Kalaga National Park<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-stat">Stat Boost</span><span class="tag t-loot">Places</span> Climb to the highest peak of <strong>Mount Kalaga</strong> at sunrise on both Jason and Lucia to trigger the <strong>Summit Meditation</strong> Easter egg for a <strong>Permanent Deadeye / Special Ability Meter Expansion</strong>, and visit <strong>Mount Kalaga Overlook</strong>, <strong>Crystal Falls</strong>, and <strong>Redwood Logging Camp</strong>.</td></tr>
+      <tr data-tags="stat loot"><td><input type="checkbox" data-id="b37"></td><td class="step-num">Step 37</td><td>Post-Game (North Woods)</td><td class="loc">Northern Leonida &amp; Russo's Bunker<br><a href="https://gtabase.com" target="_blank">Weapons Map</a></td><td><span class="tag t-stat">Stat Boost</span><span class="tag t-loot">Unique Weapons</span> Complete the <strong>Old Hermit Shooting Range</strong> hidden target course in northern Leonida on both characters (<strong>Permanent Recoil &amp; Reload Speed Buff</strong>), and complete <strong>Russo's Bunker</strong> side questline to unlock the unique <strong>Russo's 1922 Pistol</strong> and bunker stash.</td></tr>
+      <tr data-tags="stat 100"><td><input type="checkbox" data-id="b38"></td><td class="step-num">Step 38</td><td>Post-Game (Ambrosia)</td><td class="loc">Ambrosia Abandoned Airfield<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-stat">Stat Boost</span><span class="tag t-100">100%</span> Complete the hidden bunker &amp; obstacle ring <strong>Abandoned Airfield Flight Trial</strong> in Ambrosia on both characters (<strong>Permanent Piloting &amp; Turbulence Control Upgrade</strong>), then clear local <strong>Knife Flights</strong> (15/25) and <strong>Under the Bridge</strong> flights (35/50).</td></tr>
+      <tr data-tags="secret 100 trophy"><td><input type="checkbox" data-id="b39"></td><td class="step-num">Step 39</td><td>Post-Game (North Mysteries)</td><td class="loc">Mount Kalaga &amp; Gullet Marsh<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-secret">Secret Story</span><span class="tag t-trophy">Trophy</span> Climb the <strong>Mount Kalaga Firewatch Tower</strong> for the <strong>Gliding Man Conspiracy</strong> encounter; track down the <strong>Skunk Ape (Bigfoot)</strong> in Gullet Marsh during foggy weather; enter code <strong>7304</strong> on the <strong>Horse Monument</strong> keypad puzzle; study remaining animals with <strong>Binoculars</strong> (100/255) and finish all <strong>Meditation Spots</strong> (<em>Positive Mental Attitude</em> trophy).</td></tr>
+
+      <tr class="stage-row"><td colspan="5">STAGE 7: Post-Game Route — Vice City, Coast &amp; 1-to-1 Final Platinum Mop-Up</td></tr>
+      <tr data-tags="stat secret 100"><td><input type="checkbox" data-id="b40"></td><td class="step-num">Step 40</td><td>Post-Game (Swamp &amp; Reefs)</td><td class="loc">Grassrivers, Belville &amp; Ocean Reef<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-stat">Stat Boost</span><span class="tag t-secret">Secret Story</span><span class="tag t-100">100%</span> Dive the sunken ruins off Key Lento on both characters for the <strong>Underwater Shrine</strong> (<strong>Permanent Lung Capacity &amp; Swim Speed</strong>); eat glowing Grassrivers mushrooms for the playable <strong>Backrooms Hallucination</strong>; visit the <strong>Belville Simulation House</strong>; dive the deep eastern reef for the <strong>Giant Mutant Crab</strong>; collect all <strong>33 Underwater Treasures</strong> &amp; <strong>10 Sea/Air Time Trials</strong>.</td></tr>
+      <tr data-tags="100 trophy loot"><td><input type="checkbox" data-id="b41"></td><td class="step-num">Step 41</td><td>Post-Game (Heists &amp; Crime)</td><td class="loc">Vice City &amp; Statewide<br><a href="https://ign.com" target="_blank">100% Guide</a></td><td><span class="tag t-100">100%</span><span class="tag t-trophy">Trophy</span> Crack all <strong>8 Large Vaults</strong>, complete all <strong>22 Bank Jobs</strong> (<em>Maximum Withdrawal</em> trophy), rob <strong>7 Payday Loans</strong> + <strong>20 Stores</strong>, clear <strong>39 Gang Operations</strong>, ambush <strong>1 Armored Truck</strong> (<em>A Classic Blitz Play</em>), and launder <strong>$250,000</strong> in Marked Bills (<em>Dime on the Dollar</em>).</td></tr>
+      <tr data-tags="100 trophy"><td><input type="checkbox" data-id="b42"></td><td class="step-num">Step 42</td><td>Post-Game (Ranges, Drones &amp; Sports)</td><td class="loc">Vice City Ranges &amp; Venues<br><a href="https://powerpyx.com" target="_blank">Trophy Guide</a></td><td><span class="tag t-100">100%</span><span class="tag t-trophy">Trophy</span> Earn <strong>42 Gold Medals</strong> at Shooting Ranges (<em>The Shootist</em>), win all <strong>42 Top Fun Drone Races</strong> (<em>Top Fun</em>), win <strong>12 Street Races</strong> (<em>Earn Cash, Not Kudos</em>) + <strong>6 Fight Clubs</strong>, play all <strong>4 Arcade Games</strong>, visit Strip Club &amp; Nightclub, catch 1 Trophy Fish, and win 1 match each of <strong>Golf, Tennis, Pickleball, Pool, Darts &amp; Bowling</strong>.</td></tr>
+      <tr data-tags="100 trophy loot"><td><input type="checkbox" data-id="b43"></td><td class="step-num">Step 43</td><td>Post-Game (Collectibles &amp; Sweep)</td><td class="loc">Statewide Cleanup<br><a href="https://gtabase.com" target="_blank">GTABase Map</a></td><td><span class="tag t-100">100%</span><span class="tag t-trophy">Trophy</span> Finish <strong>15 Bret Card Decks</strong> (<em>Don't Touch My Deck</em>), <strong>200/277 WAiNK Scans</strong> (<em>You WAiNKer!</em>), <strong>100/125 Cocaine Flamingos</strong>, <strong>90/100 Basketball Hoops</strong>, <strong>300 Stunt Jumps</strong> (<em>Cunning Stunts</em>), <strong>70/80 Challenges</strong>, <strong>25/60 Random Events</strong>, buy all <strong>12 Safehouses</strong> (8 Garages for <em>Little Boxes</em>) + <strong>10 Businesses</strong>, and sweep any remaining <a href="https://gtabase.com" target="_blank">127 Unique Weapon Variants</a>.</td></tr>
+      <tr data-tags="trophy 100"><td><input type="checkbox" data-id="b44"></td><td class="step-num">Step 44</td><td>Final Mop-Up &rarr; Platinum</td><td class="loc">Vice City Airport &amp; Military Base<br><a href="https://powerpyx.com" target="_blank">Platinum Roadmap</a></td><td><span class="tag t-trophy">Trophy</span><span class="tag t-100">100%</span> Verify <strong>100% Max Character Stats on both Jason and Lucia</strong>, pop final standalone trophies (steal a <strong>Passenger Airliner</strong>, drive a <strong>Military Tank</strong>, perform a <strong>Melee Drive-By</strong> for <em>Ten Pin</em>), unlock <strong>A Long Road</strong> (Gold 100%), and claim your Platinum trophy: <strong>Vice Got a Price!</strong></td></tr>
+
+    </tbody>
+  </table>
+</div>
+<script>
+  const cbs = () => document.querySelectorAll('input[type="checkbox"][data-id]');
+  function getState() {
+    try { const raw = localStorage.getItem('g6b_state'); if (raw) return JSON.parse(raw); } catch (e) {}
+    try { if (window.name && window.name.startsWith('G6B:')) return JSON.parse(window.name.slice(4)); } catch (e) {}
+    return {};
+  }
+  function setState(st) {
+    const json = JSON.stringify(st);
+    try { localStorage.setItem('g6b_state', json); } catch (e) {}
+    try { window.name = 'G6B:' + json; } catch (e) {}
+  }
+  function refresh() {
+    const st = getState(); const all = cbs(); let n = 0;
+    all.forEach(c => {
+      c.checked = !!st[c.dataset.id];
+      c.closest('tr')?.classList.toggle('done', c.checked);
+      if (c.checked) n++;
+      c.onchange = () => { const cur = getState(); if (c.checked) cur[c.dataset.id] = 1; else delete cur[c.dataset.id]; setState(cur); refresh(); };
+    });
+    const pct = all.length ? Math.round((n / all.length) * 100) : 0;
+    document.getElementById('pText').textContent = `${n} / ${all.length} Steps (${pct}%)`;
+    document.getElementById('pFill').style.width = pct + '%';
+  }
+  function saveToDisk() {
+    const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gta6-bible-progress.json'; a.click();
+  }
+  function loadFromDisk(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => { try { setState(JSON.parse(ev.target.result)); refresh(); alert('Progress loaded!'); } catch { alert('Invalid backup file.'); } };
+    reader.readAsText(file);
+  }
+  function filterRows() {
+    const q = document.getElementById('q').value.toLowerCase();
+    const tf = document.getElementById('typeFilter').value;
+    document.querySelectorAll('tbody tr').forEach(r => {
+      if (r.classList.contains('stage-row')) return;
+      const txtOk = r.textContent.toLowerCase().includes(q);
+      const tagOk = tf === 'all' || (r.dataset.tags || '').includes(tf);
+      r.style.display = (txtOk && tagOk) ? '' : 'none';
+    });
+  }
+  function jumpStage(idx) {
+    const stages = document.querySelectorAll('tr.stage-row');
+    if (stages[idx]) stages[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function nextStep() {
+    const next = Array.from(cbs()).find(c => !c.checked);
+    if (!next) return alert('All steps completed!');
+    next.closest('tr').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function resetAll() {
+    if (!confirm('Reset all checklist progress?')) return;
+    setState({}); refresh();
+  }
+  refresh();
+</script>
+</body>
+</html>
