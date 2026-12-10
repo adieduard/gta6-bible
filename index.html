@@ -59,6 +59,7 @@
       <option value="100">100% Checklist Steps</option>
     </select>
     <button onclick="nextStep()">Jump to Next Step</button>
+	<button onclick="copyLink()" style="color:var(--purple);border-color:var(--purple)">Copy Share Link</button>
     <button onclick="saveToDisk()" style="color:var(--green);border-color:var(--green)">Save (.json)</button>
     <button onclick="document.getElementById('loadFile').click()" style="color:var(--gold);border-color:var(--gold)">Load</button>
     <input type="file" id="loadFile" accept=".json" style="display:none" onchange="loadFromDisk(event)" />
@@ -138,6 +139,9 @@
 
     </tbody>
   </table>
+  <footer style="text-align:center;color:var(--muted);font-size:.82rem;margin-top:24px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+    Created for the GTA 6 Community by <strong>YammyAdi</strong> • Progress auto-saves in your browser &amp; supports local .json backup.
+  </footer>
 </div>
 <script>
   const cbs = () => document.querySelectorAll('input[type="checkbox"][data-id]');
@@ -195,6 +199,10 @@
   function resetAll() {
     if (!confirm('Reset all checklist progress?')) return;
     setState({}); refresh();
+  }
+  function copyLink() {
+    navigator.clipboard?.writeText(window.location.href);
+    alert('Link copied to clipboard! Share it with fellow Leonida completionists.');
   }
   refresh();
 </script>
