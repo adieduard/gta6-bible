@@ -157,6 +157,9 @@
     a { color: var(--cyan); text-decoration: none; border-bottom: 1px dotted var(--cyan); transition: color .2s, border-color .2s; }
     a:hover { color: var(--gold); border-color: var(--gold); }
 
+    a.mission { font-style: italic; color: #fff; border-bottom: 1px dashed var(--cyan); white-space: nowrap; }
+    a.mission::after { content: '↗'; font-style: normal; font-size: .72em; color: var(--cyan); margin-left: 2px; vertical-align: 1px; }
+    a.mission:hover { color: var(--gold); border-bottom-color: var(--gold); }
     .map-shot { position: relative; display: block; margin-top: 14px; max-width: 460px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); text-decoration: none; background: #0b0917; }
     .map-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
     .map-shot:hover { border-color: var(--pink); }
@@ -329,6 +332,7 @@
   <div class="empty" id="empty">No steps match that search. Try a different word or filter.</div>
   <footer>
     Created for the GTA 6 Community by <strong>YummyAdi</strong> • Progress auto-saves in your browser &amp; supports local .json backup.
+    <br>Mission walkthroughs: <a href="https://www.gtabase.com/gta-6/missions" target="_blank" rel="noopener">GTABase</a>.
     <br>Maps: <a href="https://gta6.fbritoferreira.com/" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">fbritoferreira/gta6</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> — cropped with pins added. Logo © Rockstar Games; unofficial fan guide.
   </footer>
 </div>
@@ -388,6 +392,24 @@
     td.insertAdjacentHTML('beforeend', `<a class="map-shot" href="https://gta6.fbritoferreira.com/l/${id}/" target="_blank" rel="noopener">`
       + `<img src="assets/maps/${c.dataset.id}.jpg" alt="Map: ${cap}" loading="lazy" width="800" height="450" />`
       + `<figcaption>📍 ${cap}<em>${area ? 'AREA' : 'OPEN MAP'} ↗</em></figcaption></a>`);
+  });
+
+  // Mission names link to their GTABase walkthrough. Keys are the names as written in the steps.
+  const MISSIONS = {
+    'Gone Fishing': 'missions/gone-fishing', 'Feng Shui': 'missions/feng-shui', 'Pipework': 'missions/pipework',
+    'Don Gone': 'missions/don-gone', 'Home Sweet Home': 'missions/home-sweet-home', 'Swamped': 'missions/swamped',
+    'Tourist Trap': 'missions/tourist-trap', "Girl's Trip": 'missions/girls-trip', 'Checking Out': 'missions/checking-out',
+    'Race Against Yago': 'strangers/race-against-yago', 'This is a Free Call From...': 'strangers/this-is-a-free-call-from',
+    'The Missing Link': 'missions/the-missing-link', 'The Cartel Heist': 'missions/the-cartel-heist', 'Bad Driver!': 'strangers/bad-driver',
+    'Headliners': 'strangers/headliners', "That's Where The Money Is...": 'strangers/thats-where-the-money-is',
+    'VCIA Takedown': 'missions/vcia-takedown', 'Protective Custody': 'missions/protective-custody',
+  };
+  document.querySelectorAll('tbody em').forEach(em => {
+    const path = MISSIONS[em.textContent]; if (!path) return;
+    const a = document.createElement('a');
+    a.className = 'mission'; a.href = 'https://www.gtabase.com/gta-6/' + path; a.target = '_blank'; a.rel = 'noopener';
+    a.title = em.textContent + ' — mission walkthrough'; a.textContent = em.textContent;
+    em.replaceWith(a);
   });
 
   // Group step rows under their stage header and add a per-stage meter.
