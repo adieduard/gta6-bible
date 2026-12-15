@@ -40,22 +40,17 @@
 
     /* ---------- Hero ---------- */
     header.hero { position: relative; min-height: min(86vh, 760px); display: grid; place-items: center; text-align: center; padding: 72px 8px 0; overflow: hidden; margin: 0 -16px 8px; }
-    .sun { position: absolute; inset-inline: 0; margin-inline: auto; bottom: 10%; width: min(52vw, 440px); aspect-ratio: 1; border-radius: 50%; z-index: -1; opacity: .55;
-      background: linear-gradient(180deg, var(--gold) 0%, var(--orange) 35%, var(--pink) 70%, #7a1fa2 100%);
-      -webkit-mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 18px) bottom / 100% 55% no-repeat, linear-gradient(#000, #000) top / 100% 45% no-repeat;
-              mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 18px) bottom / 100% 55% no-repeat, linear-gradient(#000, #000) top / 100% 45% no-repeat;
-      box-shadow: 0 0 120px 20px rgba(255, 42, 133, .35); }
     .grid-floor { position: absolute; left: -50%; right: -50%; bottom: 0; height: 30%; z-index: -1; transform: perspective(300px) rotateX(62deg); transform-origin: bottom;
       background-image: linear-gradient(rgba(255, 42, 133, .55) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 42, 133, .55) 1px, transparent 1px);
-      background-size: 48px 48px; animation: floor 2.4s linear infinite;
+      background-size: 48px 48px; opacity: .6;
       -webkit-mask: linear-gradient(transparent, #000 40%); mask: linear-gradient(transparent, #000 40%); }
-    @keyframes floor { to { background-position: 0 48px; } }
     .hero-inner { position: relative; max-width: 980px; padding-bottom: 12vh; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
       padding: 6px 12px; border: 1px solid rgba(255, 209, 102, .4); border-radius: 99px; background: rgba(11, 9, 23, .55); backdrop-filter: blur(6px); }
     .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); animation: blink 1.4s ease-in-out infinite; }
     @keyframes blink { 50% { opacity: .25; } }
     h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: .01em; margin: 18px 0 14px; font-size: clamp(3rem, 11vw, 8.5rem); }
+    .logo { display: block; width: min(58vw, 300px); height: auto; margin: 0 auto 6px; filter: drop-shadow(0 10px 40px rgba(255, 42, 133, .35)); }
     h1 .line { display: block; overflow: hidden; padding: 0 .04em; }
     h1 .word { display: inline-block; background: var(--sunset); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 30px rgba(255, 42, 133, .35)); }
     h1 .small { font-size: .36em; letter-spacing: .08em; -webkit-text-fill-color: var(--text); background: none; filter: none; }
@@ -121,7 +116,7 @@
     tr.stage-row .stage-count { font-family: var(--mono); font-weight: 500; font-size: .74rem; color: var(--muted); margin-left: 8px; white-space: nowrap; }
 
     tbody tr:not(.stage-row) { position: relative; display: grid; grid-template-columns: 52px minmax(150px, 210px) 1fr; grid-template-areas: "chk num desc" "chk time desc" "chk loc desc"; grid-template-rows: auto auto 1fr;
-      column-gap: 16px; padding: 16px 18px 16px 12px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(6px);
+      column-gap: 16px; padding: 16px 18px 16px 12px; border-radius: var(--radius); background: rgba(24, 18, 46, .88); border: 1px solid var(--line);
       transition: border-color .25s, background .25s, opacity .3s; isolation: isolate; }
     tbody tr:not(.stage-row)::before { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .3s;
       background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 240, 255, .09), transparent 60%); }
@@ -176,8 +171,7 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 760px) {
       header.hero { min-height: auto; padding-top: 48px; }
-      .hero-inner { padding-bottom: calc(min(52vw, 440px) + 40px); }
-      .sun { bottom: 56px; opacity: .8; }
+      .hero-inner { padding-bottom: 18vh; }
       .hud-top .ring { width: 44px; height: 44px; font-size: .7rem; }
       .controls button { flex: 1 1 auto; }
       tbody tr:not(.stage-row) { grid-template-columns: 40px 1fr; grid-template-areas: "chk num" "chk time" "loc loc" "desc desc"; padding: 14px; column-gap: 12px; }
@@ -196,12 +190,11 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="wrap">
   <header class="hero">
-    <div class="sun" aria-hidden="true"></div>
     <div class="grid-floor" aria-hidden="true"></div>
     <div class="hero-inner">
       <span class="eyebrow" data-hero><span class="dot"></span>Leonida Completionist Roadmap</span>
       <h1>
-        <span class="line"><span class="word">GTA 6</span></span>
+        <img class="logo" src="assets/gta6-logo.svg" alt="GTA 6" width="300" height="228" />
         <span class="line"><span class="word">Master Bible</span></span>
         <span class="line"><span class="word small">Complete &amp; Chronological</span></span>
       </h1>
@@ -540,9 +533,9 @@
     };
 
     // Hero intro.
-    animate('h1 .word', { y: ['110%', '0%'], opacity: [0, 1] }, { delay: stagger(.12, { startDelay: .1 }), type: 'spring', bounce: .25, duration: 1 });
+    animate('.logo', { scale: [.8, 1], opacity: [0, 1] }, { type: 'spring', bounce: .35, duration: .9 });
+    animate('h1 .word', { y: ['110%', '0%'], opacity: [0, 1] }, { delay: stagger(.12, { startDelay: .25 }), type: 'spring', bounce: .25, duration: 1 });
     animate('[data-hero]', { y: [18, 0], opacity: [0, 1] }, { delay: stagger(.08, { startDelay: .45 }), duration: .7, ease: [.2, .8, .2, 1] });
-    animate('.sun', { y: [80, 0], scale: [.9, 1] }, { duration: 1.4, ease: [.2, .8, .2, 1] });
     document.querySelectorAll('[data-count]').forEach((el, i) => {
       const to = +el.dataset.count;
       animate(0, to, { delay: .7 + i * .1, duration: 1.2, ease: [.2, .8, .2, 1], onUpdate: v => { el.textContent = Math.round(v); } });
@@ -550,14 +543,7 @@
 
     // Hero parallax as you scroll away.
     const hero = document.querySelector('header.hero');
-    scroll(animate('.sun', { y: [0, 160], scale: [1, .85] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
-    scroll(animate('.hero-inner', { y: [0, -80], opacity: [1, 0] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
 
-    // Slow drifting aurora.
-    document.querySelectorAll('.aurora i').forEach((b, i) => {
-      animate(b, { x: [0, (i % 2 ? -1 : 1) * 120, 0], y: [0, (i ? 1 : -1) * 90, 0], scale: [1, 1.15, 1] },
-        { duration: 18 + i * 6, repeat: Infinity, ease: 'easeInOut' });
-    });
 
     // Reveal cards as they scroll into view, staggering ones that enter together.
     document.documentElement.classList.add('fx');
