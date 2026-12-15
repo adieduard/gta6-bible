@@ -157,6 +157,14 @@
     a { color: var(--cyan); text-decoration: none; border-bottom: 1px dotted var(--cyan); transition: color .2s, border-color .2s; }
     a:hover { color: var(--gold); border-color: var(--gold); }
 
+    .map-shot { position: relative; display: block; margin-top: 14px; max-width: 460px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); text-decoration: none; background: #0b0917; }
+    .map-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+    .map-shot:hover { border-color: var(--pink); }
+    .map-shot:hover img { transform: scale(1.05); }
+    .map-shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; font-size: .78rem; font-weight: 600; color: #fff; text-decoration: none;
+      background: linear-gradient(transparent, rgba(11, 9, 23, .92)); display: flex; justify-content: space-between; gap: 8px; }
+    .map-shot figcaption em { font-style: normal; font-family: var(--mono); font-size: .66rem; color: var(--gold); white-space: nowrap; align-self: end; }
+    tr.done td:nth-child(5) .map-shot { text-decoration: none; }
     .empty { display: none; text-align: center; padding: 48px 16px; color: var(--muted); border: 1px dashed var(--line-2); border-radius: var(--radius); }
     .empty.show { display: block; }
 
@@ -321,6 +329,7 @@
   <div class="empty" id="empty">No steps match that search. Try a different word or filter.</div>
   <footer>
     Created for the GTA 6 Community by <strong>YummyAdi</strong> • Progress auto-saves in your browser &amp; supports local .json backup.
+    <br>Maps: <a href="https://gta6.fbritoferreira.com/" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">fbritoferreira/gta6</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> — cropped with pins added. Logo © Rockstar Games; unofficial fan guide.
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -329,6 +338,57 @@
   const FX = window.FX = window.FX || {};
   const cbs = () => document.querySelectorAll('input[type="checkbox"][data-id]');
   const navBtns = document.querySelectorAll('#stageNav button');
+
+  // Map screenshots per step: [caption, Open GTA 6 Map location id, area-level pin?]. Images in assets/maps/.
+  const STEP_MAPS = {
+    b01: ["Key Lento (area)", 'city-town-006', true],
+    b02: ["Jason's House", 'safehouse-001', false],
+    b03: ["Corsair Key (area)", 'L1825', true],
+    b04: ["Key Lento (area)", 'city-town-006', true],
+    b05: ["Grassrivers (area)", 'landmark-019', true],
+    b06: ["Jason's House Meditation", 'meditation-002', false],
+    b07: ["Office Safe – Sunrise RV Park", 'safe-038', false],
+    b08: ["Fleeca – Key Lento", 'bank-006', false],
+    b09: ["Starlet Motel", 'safehouse-003', false],
+    b10: ["Starlet Motel", 'safehouse-003', false],
+    b11: ["Missing Persons poster (Starlet Motel)", 'side-mission-042', false],
+    b12: ["'67 Transgressor parts 1–3", 'wyman-car-001', false],
+    b13: ["Port Gellhorn (area)", 'city-town-008', true],
+    b14: ["Grassrivers (area)", 'landmark-019', true],
+    b15: ["Hellspawn Comshot 12 · Defeat Satan house", 'unique-weapon-006', false],
+    b16: ["Port Gellhorn (area)", 'city-town-008', true],
+    b17: ["Sugar Mill", 'L399', false],
+    b18: ["Port Gellhorn (area)", 'city-town-008', true],
+    b19: ["Vice City (area)", 'city-town-001', true],
+    b20: ["Piccia Dragon Gate Furia", 'standout-vehicle-215', false],
+    b21: ["Lake Bonner · Couch Trap", 'L1235', false],
+    b22: ["Scarface scene · Dexter's Apartment", 'easter-egg-039', false],
+    b23: ["Monty's 1922", 'unique-weapon-091', false],
+    b24: ["1010 Murals 1–5", 'mural-001', false],
+    b25: ["Vice Beach (area)", 'city-town-002', true],
+    b26: ["Vice City (area)", 'city-town-001', true],
+    b27: ["Declasse Impaler '80 (Felipe's)", 'vehicle-spawn-335', false],
+    b28: ["Vice City (area)", 'city-town-001', true],
+    b29: ["Vice Beach Outdoor Gym", 'gym-002', false],
+    b30: ["Vercetti Estate · The Vault", 'L2731', false],
+    b31: ["Utility Markings (3 of 10)", 'waink-curiosity-046', false],
+    b32: ["Pete's KZ-59 · Francisco's LMG 6", 'unique-weapon-074', false],
+    b33: ["Vice City (area)", 'city-town-001', true],
+    b34: ["Capri (area)", 'city-town-005', true],
+    b36: ["Mount Kalaga National Park", 'landmark-008', false],
+    b37: ["President Russo's Pistol · Sharktooth Island Bunker", 'unique-weapon-040', false],
+    b38: ["Ambrosia Airfield", 'public-transport-011', false],
+    b39: ["Gullet Marsh · Bigfoot", 'L3447', false],
+    b40: ["Giant Crab (research lab) · Mushroom Trip", 'hidden-package-128', false],
+    b44: ["Vice City International Airport", 'landmark-011', false]
+  };
+  document.querySelectorAll('input[data-id]').forEach(c => {
+    const m = STEP_MAPS[c.dataset.id]; if (!m) return;
+    const [cap, id, area] = m, td = c.closest('tr').lastElementChild;
+    td.insertAdjacentHTML('beforeend', `<a class="map-shot" href="https://gta6.fbritoferreira.com/l/${id}/" target="_blank" rel="noopener">`
+      + `<img src="assets/maps/${c.dataset.id}.jpg" alt="Map: ${cap}" loading="lazy" width="800" height="450" />`
+      + `<figcaption>📍 ${cap}<em>${area ? 'AREA' : 'OPEN MAP'} ↗</em></figcaption></a>`);
+  });
 
   // Group step rows under their stage header and add a per-stage meter.
   const stages = [];
