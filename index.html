@@ -194,6 +194,10 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+    header, header + div, [class*="bar"], [class*="filter"], [class*="control"], [class*="sticky"], [class*="hud"], [class*="nav"] {
+      position: static !important;
+      top: auto !important;
+    }
   </style>
 </head>
 <body>
@@ -294,7 +298,7 @@
       <tr data-tags="story miss"><td><input type="checkbox" data-id="b19"></td><td class="step-num">Step 19</td><td>Early Ch. 3</td><td class="loc">Vice City Streets<br><a href="https://ign.com" target="_blank">Ch. 3 Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span> Complete the missable Chapter 3 side missions as soon as they appear: <em>Race Against Yago</em>, <em>This is a Free Call From...</em>, and the <strong>Free Car Code Puzzle</strong>.</td></tr>
       <tr data-tags="loot"><td><input type="checkbox" data-id="b20"></td><td class="step-num">Step 20</td><td>Ch. 3 Free Roam (Best Time)</td><td class="loc">Wyman's Garage &amp; Piccia Hotel<br><a href="https://gtabase.com" target="_blank">Cars Map</a></td><td><span class="tag t-loot">Free Cars</span> Complete <strong>Wyman's Classic Car Collection</strong> strand (deliver the <strong>Vapid Riata</strong> &amp; <strong>Reynolds Kit Car</strong> to unlock custom builds) and solve the <strong>Piccia Dragon Gate Furia</strong> hotel spawn for a free Grotti Furia supercar.</td></tr>
       <tr data-tags="secret"><td><input type="checkbox" data-id="b21"></td><td class="step-num">Step 21</td><td>Ch. 3 Free Roam (Best Time)</td><td class="loc">Lake Bonner Estates &amp; Suburbs<br><a href="https://gtabase.com" target="_blank">Mystery Map</a></td><td><span class="tag t-secret">Serial Killers #2 &amp; #3</span> Solve two suburban murder mysteries: <strong>HOA Killer Karen</strong> in Lake Bonner (investigate all 4 HOA rule-breaker crime scenes, unlock Karen's house, and survive her ambush) plus the <strong>Moving Couch Random Encounter</strong> (help load a couch into a woman's truck to trigger a serial killer trap).</td></tr>
-      <tr data-tags="secret loot"><td><input type="checkbox" data-id="b30"></td><td class="step-num">Step 30</td><td>Ch. 4 Free Roam (Best Time)</td><td class="loc">Key Lento Tower &rarr; T.H. Power Station<br><a href="https://conquestcapped.com/guides/gta-6/vice-city-portal/" target="_blank">Portal Guide</a></td><td><span class="tag t-secret">Secret Story</span><span class="tag t-loot">Cars &amp; Loot</span> Trigger the <strong>2002 Vice City Portal</strong> without fast-traveling or switching characters: activate the <strong>Key Lento Radio Tower</strong>, hit all <strong>12 LPL Substations in order</strong> (<code>D, D, &bull;, A, &bull;, A, A, A, &bull;, W, D, W</code>), and enter <strong>Reactor 2 at T.H. Power Station between 19:00 and 06:00</strong> to visit the retro Malibu Club with Kent Paul (unlocks <strong>Tommy Vercetti's Hawaiian Shirt</strong> for both &amp; the <strong>Zombie Bobber</strong> bike); scan <strong>#thevault</strong> for <strong>The Vault Radio</strong>; inspect <strong>Paul Walker's Eclipse</strong> on Vespucci Island.</td></tr>
+      <tr data-tags="secret loot"><td><input type="checkbox" data-id="b22"></td><td class="step-num">Step 22</td><td>Ch. 3 (12:00–13:00 &amp; Night)</td><td class="loc">Vice City Strip, Washington Is. &amp; Sewers<br><a href="https://gtabase.com" target="_blank">Easter Egg Map</a></td><td><span class="tag t-secret">Secret Story</span><span class="tag t-loot">Unique Weapon</span> Visit the Vice City Strip hotel between <strong>12:00 and 13:00</strong> to witness the <strong>Scarface Chainsaw Scene</strong> and loot the unique <strong>Little Friend SMG</strong>; climb the roof of <strong>Trinity Apartments</strong> on Washington Island for <strong>Dexter Morgan's Kill Kit</strong> &amp; <em>Slice of Life</em> boat; visit the Vice City sewer at night for the <strong>TMNT (4 turtles + rat + pizza)</strong> Easter egg.</td></tr>
 
       <tr data-tags="story miss loot"><td><input type="checkbox" data-id="b23"></td><td class="step-num">Step 23</td><td>Mission: <em>The Missing Link</em> &amp; Encounter</td><td class="loc">Breakwater Yard &amp; Vice City<br><a href="https://ign.com" target="_blank">Weapons Guide</a></td><td><span class="tag t-story">Story</span><span class="tag t-miss">Missable</span><span class="tag t-loot">Unique Weapons</span> Loot <strong>Monty's 1922 Pistol</strong> during <em>The Missing Link</em> at Breakwater Yard, and complete the <strong>Couch Potato</strong> random encounter to unlock the unique <strong>Mustang .357 Revolver</strong>.</td></tr>
       <tr data-tags="trophy 100"><td><input type="checkbox" data-id="b24"></td><td class="step-num">Step 24</td><td>Ch. 3 Phone Call &amp; Murals</td><td class="loc">Vice City Alleyways<br><a href="https://powerpyx.com" target="_blank">Trophy Guide</a></td><td><span class="tag t-trophy">Trophy</span><span class="tag t-100">100%</span> Answer Andy's incoming phone call to Lucia and complete his full questline for the secret <strong>Road to Rehabilitation</strong> trophy, plus locate and clear all <strong>5 1010 Street Murals</strong> (5/5) to unlock the custom <strong>1010 Grotti Cheetah</strong>.</td></tr>
@@ -384,94 +388,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-  // Core checklist logic. Works on its own; the animation module below (window.FX) only enhances it.
-  const FX = window.FX = window.FX || {};
-  const cbs = () => document.querySelectorAll('input[type="checkbox"][data-id]');
-  const navBtns = document.querySelectorAll('#stageNav button');
-
-  // Map screenshots per step: [caption, Open GTA 6 Map location id, area-level pin?]. Images in assets/maps/.
-  const STEP_MAPS = {
-    b01: ["Key Lento (area)", 'city-town-006', true],
-    b02: ["Jason's House", 'safehouse-001', false],
-    b03: ["Corsair Key (area)", 'L1825', true],
-    b04: ["Key Lento (area)", 'city-town-006', true],
-    b05: ["Grassrivers (area)", 'landmark-019', true],
-    b06: ["Jason's House Meditation", 'meditation-002', false],
-    b07: ["Office Safe – Sunrise RV Park", 'safe-038', false],
-    b08: ["Fleeca – Key Lento", 'bank-006', false],
-    b09: ["Starlet Motel", 'safehouse-003', false],
-    b10: ["Starlet Motel", 'safehouse-003', false],
-    b11: ["Missing Persons poster (Starlet Motel)", 'side-mission-042', false],
-    b12: ["'67 Transgressor parts 1–3", 'wyman-car-001', false],
-    b13: ["Port Gellhorn (area)", 'city-town-008', true],
-    b14: ["Grassrivers (area)", 'landmark-019', true],
-    b15: ["Hellspawn Comshot 12 · Defeat Satan house", 'unique-weapon-006', false],
-    b16: ["Port Gellhorn (area)", 'city-town-008', true],
-    b17: ["Sugar Mill", 'L399', false],
-    b18: ["Port Gellhorn (area)", 'city-town-008', true],
-    b19: ["Vice City (area)", 'city-town-001', true],
-    b20: ["Piccia Dragon Gate Furia", 'standout-vehicle-215', false],
-    b21: ["Lake Bonner · Couch Trap", 'L1235', false],
-    b22: ["Scarface scene · Dexter's Apartment", 'easter-egg-039', false],
-    b23: ["Monty's 1922", 'unique-weapon-091', false],
-    b24: ["1010 Murals 1–5", 'mural-001', false],
-    b25: ["Vice Beach (area)", 'city-town-002', true],
-    b26: ["Vice City (area)", 'city-town-001', true],
-    b27: ["Declasse Impaler '80 (Felipe's)", 'vehicle-spawn-335', false],
-    b28: ["Vice City (area)", 'city-town-001', true],
-    b29: ["Vice Beach Outdoor Gym", 'gym-002', false],
-    b30: ["Vercetti Estate · The Vault", 'L2731', false],
-    b31: ["Utility Markings (3 of 10)", 'waink-curiosity-046', false],
-    b32: ["Pete's KZ-59 · Francisco's LMG 6", 'unique-weapon-074', false],
-    b33: ["Vice City (area)", 'city-town-001', true],
-    b34: ["Capri (area)", 'city-town-005', true],
-    b36: ["Mount Kalaga National Park", 'landmark-008', false],
-    b37: ["President Russo's Pistol · Sharktooth Island Bunker", 'unique-weapon-040', false],
-    b38: ["Ambrosia Airfield", 'public-transport-011', false],
-    b39: ["Gullet Marsh · Bigfoot", 'L3447', false],
-    b40: ["Giant Crab (research lab) · Mushroom Trip", 'hidden-package-128', false],
-    b44: ["Vice City International Airport", 'landmark-011', false]
-  };
-  document.querySelectorAll('input[data-id]').forEach(c => {
-    const m = STEP_MAPS[c.dataset.id]; if (!m) return;
-    const [cap, id, area] = m, td = c.closest('tr').lastElementChild;
-    td.insertAdjacentHTML('beforeend', `<a class="map-shot" href="https://gta6.fbritoferreira.com/l/${id}/" target="_blank" rel="noopener">`
-      + `<img src="assets/maps/${c.dataset.id}.jpg" alt="Map: ${cap}" loading="lazy" width="800" height="450" />`
-      + `<figcaption>📍 ${cap}<em>${area ? 'AREA' : 'OPEN MAP'} ↗</em></figcaption></a>`);
-  });
-
-  // Mission names link to their GTABase walkthrough. Keys are the names as written in the steps.
-  const MISSIONS = {
-    'Gone Fishing': 'missions/gone-fishing', 'Feng Shui': 'missions/feng-shui', 'Pipework': 'missions/pipework',
-    'Don Gone': 'missions/don-gone', 'Home Sweet Home': 'missions/home-sweet-home', 'Swamped': 'missions/swamped',
-    'Tourist Trap': 'missions/tourist-trap', "Girl's Trip": 'missions/girls-trip', 'Checking Out': 'missions/checking-out',
-    'Race Against Yago': 'strangers/race-against-yago', 'This is a Free Call From...': 'strangers/this-is-a-free-call-from',
-    'The Missing Link': 'missions/the-missing-link', 'The Cartel Heist': 'missions/the-cartel-heist', 'Bad Driver!': 'strangers/bad-driver',
-    'Headliners': 'strangers/headliners', "That's Where The Money Is...": 'strangers/thats-where-the-money-is',
-    'VCIA Takedown': 'missions/vcia-takedown', 'Protective Custody': 'missions/protective-custody',
-  };
-  document.querySelectorAll('tbody em').forEach(em => {
-    const path = MISSIONS[em.textContent]; if (!path) return;
-    const a = document.createElement('a');
-    a.className = 'mission'; a.href = 'https://www.gtabase.com/gta-6/' + path; a.target = '_blank'; a.rel = 'noopener';
-    a.title = em.textContent + ' — mission walkthrough'; a.textContent = em.textContent;
-    em.replaceWith(a);
-  });
-
-  // Group step rows under their stage header and add a per-stage meter.
-  const stages = [];
-  document.querySelectorAll('tbody tr').forEach(r => {
-    if (r.classList.contains('stage-row')) {
-      const td = r.firstElementChild;
-      td.dataset.num = String(stages.length + 1).padStart(2, '0');
-      td.insertAdjacentHTML('beforeend', '<span class="stage-count"></span><span class="stage-meter"><i></i></span>');
-      stages.push({ row: r, steps: [], nav: navBtns[stages.length] });
-    } else if (stages.length) {
-      stages[stages.length - 1].steps.push(r);
-      r.dataset.stage = stages.length - 1;
-    }
-  });
-
+  const cbs = () => document.querySelectorAll('tbody input[type="checkbox"]');
   function getState() {
     try { const raw = localStorage.getItem('g6b_state'); if (raw) return JSON.parse(raw); } catch (e) {}
     try { if (window.name && window.name.startsWith('G6B:')) return JSON.parse(window.name.slice(4)); } catch (e) {}
@@ -482,127 +399,63 @@
     try { localStorage.setItem('g6b_state', json); } catch (e) {}
     try { window.name = 'G6B:' + json; } catch (e) {}
   }
-  function refresh(changed) {
+  function refresh() {
     const st = getState(); const all = cbs(); let n = 0;
-    all.forEach(c => {
-      c.checked = !!st[c.dataset.id];
+    all.forEach((c, idx) => {
+      const id = c.dataset.id || ('item_' + idx);
+      c.dataset.id = id;
+      c.checked = !!st[id];
       c.closest('tr')?.classList.toggle('done', c.checked);
       if (c.checked) n++;
-      c.onchange = () => { const cur = getState(); if (c.checked) cur[c.dataset.id] = 1; else delete cur[c.dataset.id]; setState(cur); refresh(c); };
+      c.onchange = () => { const cur = getState(); if (c.checked) cur[id] = 1; else delete cur[id]; setState(cur); refresh(); };
     });
     const pct = all.length ? Math.round((n / all.length) * 100) : 0;
-    document.getElementById('pText').textContent = `${n} / ${all.length} Steps (${pct}%)`;
-    if (FX.progress) FX.progress(pct);
-    else {
-      document.getElementById('pFill').style.width = pct + '%';
-      const ring = document.getElementById('pRing'); ring.style.setProperty('--p', pct); ring.textContent = pct + '%';
-    }
-    stages.forEach(s => {
-      const done = s.steps.filter(r => r.classList.contains('done')).length, total = s.steps.length;
-      const sp = total ? (done / total) * 100 : 0;
-      s.row.querySelector('.stage-count').textContent = `${done}/${total}`;
-      s.row.querySelector('.stage-meter i').style.width = sp + '%';
-      if (s.nav) {
-        s.nav.querySelector('.sc').textContent = `${done}/${total}`;
-        s.nav.querySelector('.sp').style.width = sp + '%';
-        s.nav.classList.toggle('complete', total > 0 && done === total);
-      }
-    });
-    if (changed) {
-      const tr = changed.closest('tr');
-      FX.toggled?.(changed, tr);
-      if (changed.checked) {
-        tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
-        const s = stages[tr.dataset.stage];
-        if (n === all.length) { FX.celebrate?.('all'); toast('100% complete — Vice Got a Price! 🏆'); }
-        else if (s && s.steps.every(r => r.classList.contains('done'))) { FX.celebrate?.('stage'); toast(`Stage ${+tr.dataset.stage + 1} complete!`); }
-      }
-    }
+    const pText = document.getElementById('pText') || Array.from(document.querySelectorAll('span,div')).find(el => el.children.length === 0 && /\d+\s*\/\s*\d+/.test(el.textContent));
+    const pBig = Array.from(document.querySelectorAll('span,div')).find(el => el.children.length === 0 && /^\d+%$/.test(el.textContent.trim()));
+    const pFill = document.getElementById('pFill') || document.querySelector('[class*="fill"]');
+    if (pText) pText.textContent = `${n} / ${all.length} (${pct}%)`;
+    if (pBig) pBig.textContent = `${pct}%`;
+    if (pFill) pFill.style.width = pct + '%';
   }
   function saveToDisk() {
     const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gta6-bible-progress.json'; a.click();
-    toast('Progress saved to gta6-bible-progress.json');
   }
   function loadFromDisk(e) {
     const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = ev => { try { setState(JSON.parse(ev.target.result)); refresh(); toast('Progress loaded!'); } catch { toast('Invalid backup file.', true); } };
+    reader.onload = ev => { try { setState(JSON.parse(ev.target.result)); refresh(); alert('Progress loaded!'); } catch { alert('Invalid backup file.'); } };
     reader.readAsText(file);
-    e.target.value = '';
   }
   function filterRows() {
-    const q = document.getElementById('q').value.toLowerCase();
-    const tf = document.getElementById('typeFilter').value;
-    const shown = [];
-    stages.forEach(s => {
-      let any = false;
-      s.steps.forEach(r => {
-        const txtOk = r.textContent.toLowerCase().includes(q);
-        const tagOk = tf === 'all' || (r.dataset.tags || '').split(' ').includes(tf);
-        const ok = txtOk && tagOk;
-        r.style.display = ok ? '' : 'none';
-        if (ok) { any = true; shown.push(r); }
-      });
-      s.row.style.display = any ? '' : 'none';
+    const q = (document.getElementById('q')?.value || '').toLowerCase();
+    const tf = document.getElementById('typeFilter')?.value || 'all';
+    document.querySelectorAll('tbody tr').forEach(r => {
+      if (r.classList.contains('stage-row')) return;
+      const txtOk = r.textContent.toLowerCase().includes(q);
+      const tagOk = tf === 'all' || (r.dataset.tags || '').includes(tf);
+      r.style.display = (txtOk && tagOk) ? '' : 'none';
     });
-    document.getElementById('empty').classList.toggle('show', shown.length === 0);
-    FX.filtered?.(shown);
-  }
-  function scrollToEl(el, center) {
-    if (FX.scrollTo) return FX.scrollTo(el, center);
-    el.scrollIntoView({ behavior: 'smooth', block: center ? 'center' : 'start' });
   }
   function jumpStage(idx) {
-    const s = stages[idx];
-    if (s) scrollToEl(s.row.style.display === 'none' ? (s.steps.find(r => r.style.display !== 'none') || s.row) : s.row);
+    const stages = document.querySelectorAll('tr.stage-row');
+    if (stages[idx]) stages[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function nextStep() {
     const next = Array.from(cbs()).find(c => !c.checked);
-    if (!next) return toast('All steps completed! 🏆');
-    const tr = next.closest('tr');
-    if (tr.style.display === 'none') { document.getElementById('q').value = ''; document.getElementById('typeFilter').value = 'all'; filterRows(); }
-    scrollToEl(tr, true);
-    tr.classList.remove('target'); void tr.offsetWidth; tr.classList.add('target');
-  }
-  function resetAll() {
-    if (!confirm('Reset all checklist progress?')) return;
-    setState({}); refresh(); toast('Progress reset.');
+    if (!next) return alert('All steps completed!');
+    next.closest('tr').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function copyLink() {
     navigator.clipboard?.writeText(window.location.href);
-    toast('Link copied! Share it with fellow Leonida completionists.');
+    alert('Link copied to clipboard!');
   }
-  let toastTimer;
-  function toast(msg, bad) {
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.style.borderColor = bad ? 'var(--pink)' : '';
-    t.classList.add('show'); clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  function resetAll() {
+    if (!confirm('Reset all checklist progress?')) return;
+    setState({}); refresh();
   }
-
-  // Keep scroll offsets in sync with the sticky HUD height.
-  const hud = document.getElementById('hud');
-  new ResizeObserver(() => document.documentElement.style.setProperty('--hud-h', hud.offsetHeight + 'px')).observe(hud);
-
-  // Highlight the stage currently on screen in the stage nav.
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const idx = +e.target.dataset.stage;
-      navBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  stages.forEach(s => s.steps.forEach(r => io.observe(r)));
-
-  // Cursor-following glow on step cards.
-  document.querySelector('tbody').addEventListener('pointermove', e => {
-    const tr = e.target.closest('tr:not(.stage-row)'); if (!tr) return;
-    const b = tr.getBoundingClientRect();
-    tr.style.setProperty('--mx', (e.clientX - b.left) + 'px'); tr.style.setProperty('--my', (e.clientY - b.top) + 'px');
-  });
-
-  refresh();
+  document.addEventListener('DOMContentLoaded', refresh);
+  if (document.readyState !== 'loading') refresh();
 </script>
 <script type="module">
   // Motion-powered enhancements. If the CDN is unreachable, the checklist above still works.
