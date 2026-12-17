@@ -198,6 +198,11 @@
     .mini-prog { position: fixed; inset: 0 0 auto; height: 3px; z-index: 40; background: rgba(7, 5, 16, .7); opacity: 0; transition: opacity .3s; pointer-events: none; }
     .mini-prog i { display: block; height: 100%; width: var(--p, 0%); background: var(--sunset); box-shadow: 0 0 10px rgba(255, 42, 133, .7); transition: width .5s; }
     @media (max-width: 700px) { .hud { position: static; } .mini-prog.show { opacity: 1; } }
+    /* Four stat tiles wrap 3 + 1 on phones; lay them out 2 × 2 instead. */
+    @media (max-width: 520px) {
+      .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; }
+      .controls select { flex: 1 1 100%; }
+    }
     .uw-count { float: right; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
   </style>
 </head>
