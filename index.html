@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0917" />
+  <meta name="color-scheme" content="dark" />
   <title>GTA 6 — Complete Chronological Master Bible (100%, Trophies, Secrets, Cars &amp; Weapons)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,12 +40,12 @@
     .wrap { max-width: 1280px; margin: 0 auto; }
 
     /* ---------- Hero ---------- */
-    header.hero { position: relative; min-height: min(86vh, 760px); display: grid; place-items: center; text-align: center; padding: 72px 8px 0; overflow: hidden; margin: 0 -16px 8px; }
+    header.hero { position: relative; min-height: min(86vh, 760px); min-height: min(86svh, 760px); display: grid; place-items: center; text-align: center; padding: 72px 8px 0; overflow: hidden; margin: 0 -16px 8px; }
     .grid-floor { position: absolute; left: -50%; right: -50%; bottom: 0; height: 30%; z-index: -1; transform: perspective(300px) rotateX(62deg); transform-origin: bottom;
       background-image: linear-gradient(rgba(255, 42, 133, .55) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 42, 133, .55) 1px, transparent 1px);
       background-size: 48px 48px; opacity: .6;
       -webkit-mask: linear-gradient(transparent, #000 40%); mask: linear-gradient(transparent, #000 40%); }
-    .hero-inner { position: relative; max-width: 980px; padding-bottom: 12vh; }
+    .hero-inner { position: relative; max-width: 980px; padding-bottom: 12vh; padding-bottom: 12svh; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
       padding: 6px 12px; border: 1px solid rgba(255, 209, 102, .4); border-radius: 99px; background: rgba(11, 9, 23, .55); backdrop-filter: blur(6px); }
     .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); animation: blink 1.4s ease-in-out infinite; }
@@ -182,7 +183,7 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 760px) {
       header.hero { min-height: auto; padding-top: 48px; }
-      .hero-inner { padding-bottom: 18vh; }
+      .hero-inner { padding-bottom: 18vh; padding-bottom: 18svh; }
       .hud-top .ring { width: 44px; height: 44px; font-size: .7rem; }
       .controls button { flex: 1 1 auto; }
       tbody tr:not(.stage-row) { grid-template-columns: 40px 1fr; grid-template-areas: "chk num" "chk time" "loc loc" "desc desc"; padding: 14px; column-gap: 12px; }
@@ -564,7 +565,17 @@
       });
       s.row.style.display = any ? '' : 'none';
     });
-    document.getElementById('empty').classList.toggle('show', shown.length === 0);
+    // The underwater tracker has no tags; it counts as 100% content.
+    const uwBox = document.querySelector('details'); let uwShown = 0;
+    uwCbs().forEach(c => {
+      const r = c.closest('tr');
+      const ok = r.textContent.toLowerCase().includes(q) && (tf === 'all' || tf === '100');
+      r.style.display = ok ? '' : 'none';
+      if (ok) uwShown++;
+    });
+    uwBox.style.display = uwShown ? '' : 'none';
+    if (q && uwShown) uwBox.open = true;
+    document.getElementById('empty').classList.toggle('show', shown.length + uwShown === 0);
     FX.filtered?.(shown);
   }
   function scrollToEl(el, center) {
@@ -587,9 +598,13 @@
     if (!confirm('Reset all checklist progress?')) return;
     setState({}); refresh(); toast('Progress reset.');
   }
-  function copyLink() {
-    navigator.clipboard?.writeText(window.location.href);
-    toast('Link copied! Share it with fellow Leonida completionists.');
+  async function copyLink() {
+    const url = location.href.split('#')[0];
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); toast('Link copied! Share it with fellow Leonida completionists.'); }
+    catch { toast("Couldn't copy here. Copy the link from the address bar instead.", true); }
   }
   let toastTimer;
   function toast(msg, bad) {
