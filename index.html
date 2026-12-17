@@ -267,7 +267,7 @@
         <div class="bar-track"><div class="bar-fill" id="pFill"></div></div>
       </div>
     </div>
-    <button class="btn-primary continue" onclick="nextStep()">Continue: <span id="nextLabel">Step 01</span> →</button>
+    <button class="btn-primary continue" onclick="nextStep()">Next Step →</button>
     <nav class="stage-nav" id="stageNav">
       <button onclick="jumpStage(0)"><span class="sn">Stage 1</span><span class="nm">Ch. 1 (Key Lento)</span><span class="sc"></span><span class="sp"></span></button>
       <button onclick="jumpStage(1)"><span class="sn">Stage 2</span><span class="nm">Ch. 2 (Port Gellhorn)</span><span class="sc"></span><span class="sp"></span></button>
@@ -322,7 +322,7 @@
   <div class="dock" id="dock" inert>
     <span class="dock-pct" id="dockPct">0%</span>
     <span class="dock-bar"><i></i></span>
-    <button class="btn-primary" onclick="nextStep()">Continue →</button>
+    <button class="btn-primary" onclick="nextStep()">Next Step →</button>
     <button onclick="scrollToEl(document.body)" aria-label="Back to the menu" title="Back to the menu">☰</button>
   </div>
 
@@ -563,8 +563,6 @@
     document.getElementById('pText').textContent = `${n} / ${all.length} Steps (${pct}%)`;
     document.getElementById('dockPct').textContent = pct + '%';
     document.querySelector('.dock-bar').style.setProperty('--p', pct + '%');
-    const next = Array.from(all).find(c => !c.checked);
-    document.getElementById('nextLabel').textContent = next ? next.closest('tr').querySelector('.step-num').textContent : 'all done 🏆';
     if (FX.progress) FX.progress(pct);
     else {
       document.getElementById('pFill').style.width = pct + '%';
@@ -640,13 +638,22 @@
     const s = stages[idx];
     if (s) scrollToEl(s.row.style.display === 'none' ? (s.steps.find(r => r.style.display !== 'none') || s.row) : s.row);
   }
+  // Go to the step card after the one at the top of the screen (the first card when you're above the list).
+  let lastJump = null;
   function nextStep() {
-    const next = Array.from(cbs()).find(c => !c.checked);
-    if (!next) return toast('All steps completed! 🏆');
-    const tr = next.closest('tr');
-    if (tr.style.display === 'none') { document.getElementById('q').value = ''; document.getElementById('typeFilter').value = 'all'; filterRows(); }
-    scrollToEl(tr, true);
-    tr.classList.remove('target'); void tr.offsetWidth; tr.classList.add('target');
+    const rows = Array.from(cbs(), c => c.closest('tr')).filter(r => r.style.display !== 'none');
+    let cur = -1;
+    if (lastJump && performance.now() - lastJump.at < 1300) cur = rows.indexOf(lastJump.row); // still scrolling from the last tap
+    else {
+      const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hud-h')) || 0) + 40;
+      rows.forEach((r, i) => { if (r.getBoundingClientRect().top <= line) cur = i; });
+    }
+    const tr = rows[cur + 1];
+    if (!tr) return toast("That's the last step! 🏆");
+    lastJump = { row: tr, at: performance.now() };
+    scrollToEl(tr);
+    document.querySelectorAll('tr.target').forEach(r => r.classList.remove('target'));
+    void tr.offsetWidth; tr.classList.add('target');
   }
   function resetAll() {
     if (!confirm('Reset all checklist progress?')) return;
@@ -756,7 +763,8 @@
     // Smooth scrolling, offset so targets land below the sticky HUD.
     const lenis = new Lenis({ autoRaf: true, lerp: .12 });
     FX.scrollTo = (el, center) => {
-      const offset = center ? -(innerHeight / 2 - el.offsetHeight / 2) : -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hud-h')) + 24);
+      // Lenis already honours scroll-padding-top (the docked bar), so only centring needs an offset.
+      const offset = center ? -(innerHeight / 2 - el.offsetHeight / 2) + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) : 0;
       lenis.scrollTo(el, { offset, duration: 1.1 });
     };
 
