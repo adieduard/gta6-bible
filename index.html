@@ -194,8 +194,10 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    /* On phones the HUD scrolls away with the page instead of staying docked. */
-    @media (max-width: 700px) { .hud { position: static; } }
+    /* On phones the HUD scrolls away with the page instead of staying docked; a thin bar keeps progress in view. */
+    .mini-prog { position: fixed; inset: 0 0 auto; height: 3px; z-index: 40; background: rgba(7, 5, 16, .7); opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .mini-prog i { display: block; height: 100%; width: var(--p, 0%); background: var(--sunset); box-shadow: 0 0 10px rgba(255, 42, 133, .7); transition: width .5s; }
+    @media (max-width: 700px) { .hud { position: static; } .mini-prog.show { opacity: 1; } }
     .uw-count { float: right; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
   </style>
 </head>
@@ -255,6 +257,8 @@
       <button onclick="resetAll()" style="--c:#ff85b8">Reset</button>
     </div>
   </div>
+
+  <div class="mini-prog" id="miniProg" aria-hidden="true"><i></i></div>
 
   <nav class="stage-nav" id="stageNav">
     <button onclick="jumpStage(0)"><span class="sn">Stage 1</span>Ch. 1 (Key Lento)<span class="sc"></span><span class="sp"></span></button>
@@ -500,6 +504,7 @@
     document.getElementById('uwCount').textContent = `${uwDone} / ${uw.length}`;
     const pct = all.length ? Math.round((n / all.length) * 100) : 0;
     document.getElementById('pText').textContent = `${n} / ${all.length} Steps (${pct}%)`;
+    document.getElementById('miniProg').style.setProperty('--p', pct + '%');
     if (FX.progress) FX.progress(pct);
     else {
       document.getElementById('pFill').style.width = pct + '%';
@@ -593,6 +598,11 @@
   const hud = document.getElementById('hud');
   new ResizeObserver(() => document.documentElement.style.setProperty('--hud-h',
     (getComputedStyle(hud).position === 'sticky' ? hud.offsetHeight : 0) + 'px')).observe(hud);
+
+  // Show the thin progress bar once the HUD has scrolled off screen (phones only, via CSS).
+  const miniProg = document.getElementById('miniProg');
+  const syncMini = () => miniProg.classList.toggle('show', hud.getBoundingClientRect().bottom < 0);
+  addEventListener('scroll', syncMini, { passive: true }); syncMini();
 
   // Highlight the stage currently on screen in the stage nav.
   const io = new IntersectionObserver(entries => {
